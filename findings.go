@@ -104,7 +104,7 @@ func findingsFor(path string, run Run) []Finding {
 func diagnostics(path, text string, run Run) []Diagnostic {
 	lines := strings.Split(text, "\n")
 	actualHash := hashText(text)
-	var out []Diagnostic
+	out := []Diagnostic{}
 	for _, f := range findingsFor(path, run) {
 		line := f.Location.Line - 1
 		if line < 0 || line >= len(lines) {
